@@ -1,6 +1,7 @@
-# TrackFlow — Compose reads `.env` in this folder for variable substitution.
-# Copy `docker.env.example` to `.env`, set SESSION_SECRET, then:
-#   docker compose up -d --build
+# TrackFlow — Docker at repository root.
+# Compose reads `.env` in this folder for variable substitution.
+# Dev: cp .env.example .env && docker compose up -d --build
+# Local Node (no Docker): cd backend && npm run dev  |  cd frontend && npm run dev
 #
 # Layout (defaults match a typical split: fast disk for appdata, bulk storage for media):
 #   /appdata     — SQLite + anything else the app persists (host: TRACKFLOW_APPDATA_HOST_PATH)
@@ -9,6 +10,7 @@
 services:
   trackflow:
     build: .
+    image: ${TRACKFLOW_IMAGE:-trackflow:local}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -16,7 +18,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3000"
-      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env (see docker.env.example)}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env (see .env.example)}
       TRUST_PROXY: ${TRUST_PROXY:-1}
       TRACKFLOW_PYTHON: python3
       TRACKFLOW_SQLITE_PATH: /appdata/trackflow.sqlite

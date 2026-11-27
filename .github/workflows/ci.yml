@@ -1,0 +1,20 @@
+name: check
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker compose
+        run: |
+          cp .env.example .env
+          # REQUIRED secret for config render
+          if ! grep -q '^SESSION_SECRET=.' .env; then
+            echo 'SESSION_SECRET=ci-compose-config-test-secret' >> .env
+          fi
+          docker compose config

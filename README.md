@@ -114,43 +114,30 @@ TrackFlow keeps your music **alive and growing** instead of static.
 
 ---
 
-## 🐳 Installation (Docker)
+## Docker
 
-### Quick Start
+Dockerfiles and Compose live at the **repository root**: `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example`.
 
-    docker run -d \
-      -p 3000:3000 \
-      --name trackflow \
-      celliodev/trackflow:latest
+### Compose (recommended)
 
-Open: http://localhost:3000
+```bash
+cp .env.example .env
+# Edit SESSION_SECRET and host volume paths (TRACKFLOW_APPDATA_HOST_PATH, TRACKFLOW_MEDIA_HOST_PATH)
+docker compose up -d --build
+```
 
----
+Open **http://localhost:3000** (or `${TRACKFLOW_PORT}`).
 
-### Docker Compose (Recommended)
+Persistent data defaults: SQLite under `TRACKFLOW_APPDATA_HOST_PATH` (mounted at `/appdata`), media at `TRACKFLOW_MEDIA_HOST_PATH` (mounted at `/media`). See `.env.example` for slskd and Plex settings.
 
-    services:
-      trackflow:
-        image: celliodev/trackflow:latest
-        container_name: trackflow
-        environment:
-          - TZ=America/Chicago
-          - TRACKFLOW_SQLITE_PATH=/appdata/trackflow.sqlite
-          # Optional:
-          # - TRUST_PROXY=1
-          # - LIBRARY_PATH=/library/path
-          # - SLSKD_LOCAL_DOWNLOAD_PATH=/download/path
-          # - SESSION_SECRET=long_session_secret_key
-        ports:
-          - "3000:3000"
-        volumes:
-          - /opt/trackflow:/appdata
-          - /data/path:/data
-        restart: unless-stopped
+### Local development (Node)
 
-Run:
+```bash
+cd backend && npm install && npm run dev
+cd frontend && npm install && npm run dev
+```
 
-    docker compose up -d
+Use `backend/.env.example` for non-Docker backend configuration.
 
 ---
 
